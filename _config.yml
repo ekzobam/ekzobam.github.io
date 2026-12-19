@@ -75,4 +75,9 @@ pagination_dir: page
 
 # ---------- Тема ----------
 # Чтобы сменить тему: положите её в папку themes/ и укажите её имя здесь.
-theme: landscape
+theme: minos
+
+deploy:
+  type: git
+  repo: https://github.com/ekzobam/ekzobam.github.io
+  branch: master # или master, в зависимости от того, какая ветка у вас используется
