@@ -59,7 +59,7 @@ plugins:
 # example of setting plain text links.
 navbar_links:
   Telegram:
-    icon: fa fa-telegram
+    icon: fa fa-paper-plane
     url: https://t.me/volkswagen_rus_official
 
 # Links at the bottom of the page.

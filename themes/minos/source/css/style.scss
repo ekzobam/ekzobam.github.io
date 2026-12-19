@@ -696,6 +696,7 @@ body {
 /* 2. «Парящая» шапка с фоновым изображением, скруглением и тенью */
 .navbar.is-fixed-top {
   position: relative !important;
+  width: 100% !important;
   max-width: 960px;
   margin: 24px auto 10px auto;
   border-radius: 12px;

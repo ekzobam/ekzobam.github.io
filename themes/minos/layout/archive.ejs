@@ -1,32 +1,39 @@
 <section class="section">
     <div class="container">
-    <% const groups = {};
-    const years = [];
-    page.posts.each(post => {
-        const year = post.date.year();
-        if (typeof(groups[year]) === 'undefined') {
-            groups[year] = [];
-            years.push(year);
-        }
-        groups[year].push(post);
-    });
-    years.sort((a, b) => b - a); %>
-    <% for (let year of years) { %>
-        <div class="archive content">
-            <h4 class="title is-4" id="<%= year %>"><%= year %></h4>
-            <div class="articles">
-            <% for (let post of groups[year].sort((a, b) => b.date.diff(a.date))) { %>
-                <div class="article content>">
-                    <time class="is-text-small" datetime="<%= date_xml(post.date) %>" itemprop="datePublished">
-                        <%= format_date(post.date) %></time>
-                    <h6 class="title is-6"><a href="<%= url_for(post.link ? post.link : post.path) %>"><%= post.title %></a></h6>
+        <h1 class="title is-3" style="text-align: center; margin-bottom: 2rem;">Архив</h1>
+        <div class="archive-list">
+            <% page.posts.each(function(post) { 
+                let thumb = post.thumbnail || '';
+                if (!thumb && post.content) {
+                    const imgMatch = post.content.match(/<img[^>]+src="([^">]+)"/);
+                    if (imgMatch) thumb = imgMatch[1];
+                }
+                const words = post.content ? post.content.replace(/<[^>]*>/g, '').length : 0;
+                const readMin = Math.max(1, Math.round(words / 1000));
+            %>
+            <a class="archive-card" href="<%= url_for(post.path) %>">
+                <% if (thumb) { %>
+                    <img class="archive-thumb" src="<%= url_for(thumb) %>" alt="">
+                <% } else { %>
+                    <div class="archive-thumb"></div>
+                <% } %>
+                <div class="archive-info">
+                    <div class="archive-title"><%= post.title %></div>
+                    <div class="archive-meta">
+                        <% if (post.tags && post.tags.length) { %>
+                            <span><%= post.tags.map(t => t.name).join('   ') %></span>
+                        <% } %>
+                        <span><%= readMin %> min read</span>
+                    </div>
                 </div>
-            <% } %>
-            </div>
+                <div class="archive-date"><%= date(post.date, 'YYYY.MM.DD') %></div>
+            </a>
+            <% }); %>
         </div>
-    <% } %>
-    <% if (page.total > 1) { %>
-    <%- partial('common/paginator') %>
-    <% } %>
+        <% if (page.total > 1) { %>
+            <div style="margin-top: 2rem;">
+                <%- partial('common/paginator') %>
+            </div>
+        <% } %>
     </div>
 </section>
