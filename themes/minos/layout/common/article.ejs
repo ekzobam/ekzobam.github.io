@@ -1,43 +1,30 @@
 <article class="article content gallery" itemscope itemprop="blogPost">
     <h1 class="article-title is-size-3 is-size-4-mobile" itemprop="name">
-		<% if (index) { %>
+        <% if (index) { %>
             <a href="<%- url_for(post.link ? post.link : post.path) %>" itemprop="url"><%= post.title %></a>
         <% } else { %>
             <%= post.title %>
         <% } %>
     </h1>
+
+    <% if (!index) { %>
     <div class="article-meta columns is-variable is-1 is-multiline is-mobile is-size-7-mobile">
         <span class="column is-narrow">
-            <% if (has_config('article.date_format') && get_config('article.date_format') === 'relative' ) { %>
-                <time datetime="<%= date_xml(post.date) %>" itemprop="datePublished"><%= format_date_full(post.date) %></time>
-            <% } else if (has_config('article.date_format') && get_config('article.date_format') === 'full' ) { %>
-                <span><%= format_date_full(post.date) %></span>
-            <% } else if (has_config('article.date_format') && get_config('article.date_format') === 'relative_full' ) { %>
-                <time datetime="<%= date_xml(post.date) %>" itemprop="datePublished"><%= format_date_full(post.date) %></time>
-                <span class="second-date-block"> (<%= format_date_full(post.date) %>)</span>
-            <% } else if (has_config('article.date_format') && get_config('article.date_format') === 'full_relative' ) { %>
-                <span><%= format_date_full(post.date) %></span>
-                <span class="second-date-block"> (<time datetime="<%= date_xml(post.date) %>" itemprop="datePublished"><%= format_date_full(post.date) %></time>)</span>
-            <% } else { %>
-                <time datetime="<%= date_xml(post.date) %>" itemprop="datePublished"><%= format_date_full(post.date) %></time>
-            <% } %>
+            <span><%= date(post.date, 'YYYY.MM.DD') %></span>
         </span>
-        <% if (post.categories && post.categories.length){ %>
-        <span class="column is-narrow article-category">
-            <i class="far fa-folder"></i>
-            <%- (post._categories || post.categories).map(category =>
-                    `<a class="article-category-link" href="${url_for(category.path)}">${category.name}</a>`)
-                    .join('<span>></span>') %>
-        </span>
+        <% if (post.tags && post.tags.length){ %>
+            <% (post._tags || post.tags).forEach(tag => { %>
+                <span class="column is-narrow"><a class="article-category-link" href="<%- url_for(tag.path) %>"><%= tag.name %></a></span>
+            <% }) %>
         <% } %>
-        <% if (!has_config('article.readtime') || get_config('article.readtime') === true) { %>
         <span class="column is-narrow">
-            <% let words = word_count(post._content); %>
-            <% let time = duration((words / 150.0) * 60, 'seconds') %>
-            <%= `${ time.humanize() } ${ __('article.read')} (${ __('article.about') } ${ words } ${ __('article.words') })` %>
+            <% const words = post.content ? post.content.replace(/<[^>]*>/g, '').length : 0; %>
+            <% const readMin = Math.max(1, Math.round(words / 1000)); %>
+            <%= readMin %> min read
         </span>
-        <% } %>
     </div>
+    <% } %>
+
     <div class="article-entry is-size-6-mobile" itemprop="articleBody">
     <% if (index) {
         let firstImg = post.thumbnail || '';
@@ -53,15 +40,31 @@
             </p>
         <% }
     } %>
-	<% if (post.excerpt && index){ %>
+    <% if (post.excerpt && index){ %>
         <%- post.excerpt %>
-        <p class="article-more-link">
-            <a href="<%- url_for(post.path) %>#more"><%= __('article.read_more') %></a>
-        </p>
     <% } else { %>
         <%- post.content %>
     <% } %>
     </div>
+
+    <% if (index) { %>
+    <div class="article-meta article-meta-bottom columns is-variable is-2 is-multiline is-mobile is-size-7-mobile">
+        <span class="column is-narrow">
+            <span><%= date(post.date, 'YYYY.MM.DD') %></span>
+        </span>
+        <% if (post.tags && post.tags.length){ %>
+            <% (post._tags || post.tags).forEach(tag => { %>
+                <span class="column is-narrow"><a class="article-category-link" href="<%- url_for(tag.path) %>"><%= tag.name %></a></span>
+            <% }) %>
+        <% } %>
+        <span class="column is-narrow">
+            <% const words = post.content ? post.content.replace(/<[^>]*>/g, '').length : 0; %>
+            <% const readMin = Math.max(1, Math.round(words / 1000)); %>
+            <%= readMin %> min read
+        </span>
+    </div>
+    <% } %>
+
     <% if (!index && post.tags && post.tags.length){ %>
     <div class="columns is-variable is-1 is-multiline is-mobile">
     <% (post._tags || post.tags).forEach(tag => { %>
@@ -69,6 +72,7 @@
     <% }) %>
     </div>
     <% } %>
+
     <% if (!index && (post.prev || post.next)) { %>
     <div class="columns is-mobile is-multiline article-nav">
         <span class="column is-12-mobile is-half-desktop <%= !post.prev ? 'is-hidden-mobile' : '' %> article-nav-prev">
@@ -84,16 +88,3 @@
     </div>
     <% } %>
 </article>
-
-<% if (!index && has_config('share.type')) { %>
-<div class="sharebox">
-    <%- partial('share/' + get_config('share.type')) %>
-</div>
-<% } %>
-
-<% if (!index && get_config('comments') && has_config('comment.type')) { %>
-<div class="comments">
-    <h3 class="title is-4"><%= __('article.comments') %></h3>
-    <%- partial('comment/' + get_config('comment.type')) %>
-</div>
-<% } %>
