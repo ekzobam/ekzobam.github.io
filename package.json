@@ -7,9 +7,13 @@
     "clean": "hexo clean",
     "server": "hexo server"
   },
+  "hexo": {
+    "version": "5.4.2"
+  },
   "dependencies": {
     "cheerio": "^1.0.0-rc.12",
     "hexo": "^5.4.2",
+    "hexo-cli": "^4.3.2",
     "hexo-generator-archive": "^1.0.0",
     "hexo-generator-category": "^1.0.0",
     "hexo-generator-index": "^2.0.0",
