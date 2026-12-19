@@ -741,15 +741,15 @@ a {
 }
 
 /* 6. Все картинки в превью и внутри самой статьи растягиваем на 100% ширины */
-.article-preview-thumb,
-.article .article-entry p:has(> img),
-.article .article-entry .gallery-item  p:has(> a > img) {
-  width: 100% !important;
+.article-preview-thumb {
+  width: auto !important;
   max-width: 100% !important;
+  max-height: 420px !important;
   height: auto !important;
-  border-radius: 8px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  border-radius: 8px !important;
   display: block;
-  text-align: center;
 }
 
 .article .article-entry img {
@@ -906,4 +906,28 @@ body.dark-theme {
     color: #e5e9f0;
   }
 }
+/* Единая бесшовная ссылка для заголовка и обложки на главной */
+.article-header-link {
+  display: block;
+  color: inherit !important;
+  text-decoration: none !important;
+  border-bottom: none !important;
+  margin-bottom: 1.5rem;
+}
 
+.article-header-link .article-title {
+  margin-bottom: 0 !important;
+  padding-bottom: 1.25rem;
+}
+
+.article-header-link:hover {
+  opacity: 0.85;
+}
+
+.article-header-link:hover .article-title {
+  opacity: 1 !important;
+}
+
+.article-title-cover {
+  margin-bottom: 0 !important;
+}

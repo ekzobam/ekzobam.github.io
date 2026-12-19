@@ -6,23 +6,21 @@ const titleImg = post.cover || post.thumbnail || (fileName ? `/images/${fileName
 %>
 
 <article class="article content gallery" itemscope itemprop="blogPost">
-    <% if (index && titleImg) { %>
-    <div class="article-title-cover">
-        <a href="<%- url_for(post.link ? post.link : post.path) %>">
-            <img class="article-preview-thumb" src="<%= url_for(titleImg) %>" alt="<%= post.title %>" onerror="this.parentElement.parentElement.style.display='none'">
-        </a>
-    </div>
-    <% } %>
-
-    <h1 class="article-title is-size-3 is-size-4-mobile" itemprop="name">
-        <% if (index) { %>
-            <a href="<%- url_for(post.link ? post.link : post.path) %>" itemprop="url"><%= post.title %></a>
-        <% } else { %>
+    <% if (index) { %>
+    <a class="article-header-link" href="<%- url_for(post.link ? post.link : post.path) %>" itemprop="url">
+        <h1 class="article-title is-size-3 is-size-4-mobile" itemprop="name">
             <%= post.title %>
+        </h1>
+        <% if (titleImg) { %>
+        <div class="article-title-cover">
+            <img class="article-preview-thumb" src="<%= url_for(titleImg) %>" alt="<%= post.title %>" onerror="this.parentElement.style.display='none'">
+        </div>
         <% } %>
+    </a>
+    <% } else { %>
+    <h1 class="article-title is-size-3 is-size-4-mobile" itemprop="name">
+        <%= post.title %>
     </h1>
-
-    <% if (!index) { %>
     <div class="article-meta columns is-variable is-1 is-multiline is-mobile is-size-7-mobile">
         <span class="column is-narrow">
             <span><%= date(post.date, 'YYYY.MM.DD') %></span>
