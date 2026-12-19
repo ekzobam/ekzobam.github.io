@@ -628,7 +628,7 @@ figure.highlight {
 
 @import "insight";
 
-/* 1. Убираем белую полоску сверху и задаём общий фон */
+/* 1. Общий фон страницы и шрифт без засечек */
 html {
   background-color: #f4f5f7 !important;
   padding-top: 0 !important;
@@ -710,10 +710,31 @@ a {
 .article .article-entry a:hover {
   border-bottom: none !important;
   text-decoration: none !important;
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
-/* 5. Заголовок статьи и дата */
+/* 5. Заголовок статьи, обложка на главной и метаданные */
+.article-header-link {
+  display: block;
+  color: inherit !important;
+  text-decoration: none !important;
+  border-bottom: none !important;
+  margin-bottom: 1.5rem;
+}
+
+.article-header-link .article-title {
+  margin-bottom: 0 !important;
+  padding-bottom: 1.25rem;
+}
+
+.article-header-link:hover {
+  opacity: 0.85;
+}
+
+.article-header-link:hover .article-title {
+  opacity: 1 !important;
+}
+
 .article .article-title {
   text-align: center;
   font-size: 2.1rem;
@@ -740,47 +761,36 @@ a {
   margin-bottom: 1rem !important;
 }
 
-/* 6. Все картинки в превью и внутри самой статьи растягиваем на 100% ширины */
-.article-preview-thumb {
-  width: auto !important;
+/* 6. Картинки: на главной (обложка) и внутри статьи — в свой размер строго по центру */
+.article-title-cover,
+.article .article-entry .gallery-item,
+.article .article-entry p:has(> img),
+.article .article-entry p:has(> a > img) {
+  display: block !important;
+  width: 100% !important;
   max-width: 100% !important;
-  max-height: 420px !important;
-  height: auto !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  border-radius: 8px !important;
-  display: block;
-}
-
-.article .article-entry img {
-  width: auto !important;
-  max-width: 100% !important;
-  height: auto !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  border-radius: 0 !important;
-  display: inline-block !important;
-}
-
-.article-preview-thumb {
-  max-height: 420px !important;
-  object-fit: cover;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  text-align: center !important;
 }
 
 .article-title-cover {
-  margin-bottom: 1.5rem;
   margin-bottom: 0 !important;
-  text-align: center !important;
-  width: 100%;
 }
-.article-title-cover .article-preview-thumb {
+
+.article-title-cover .article-preview-thumb,
+.article .article-entry img {
+  display: inline-block !important;
   width: auto !important;
   max-width: 100% !important;
-  max-height: 420px !important;
   height: auto !important;
   margin: 0 auto !important;
   border-radius: 8px !important;
-  display: inline-block !important;
+}
+
+.article-title-cover .article-preview-thumb {
+  max-height: 420px !important;
+  object-fit: cover;
 }
 
 /* 7. Страница Архива в стиле mqb-blog.com */
@@ -917,29 +927,4 @@ body.dark-theme {
     background-color: #14161a;
     color: #e5e9f0;
   }
-}
-/* Единая бесшовная ссылка для заголовка и обложки на главной */
-.article-header-link {
-  display: block;
-  color: inherit !important;
-  text-decoration: none !important;
-  border-bottom: none !important;
-  margin-bottom: 1.5rem;
-}
-
-.article-header-link .article-title {
-  margin-bottom: 0 !important;
-  padding-bottom: 1.25rem;
-}
-
-.article-header-link:hover {
-  opacity: 0.85;
-}
-
-.article-header-link:hover .article-title {
-  opacity: 1 !important;
-}
-
-.article-title-cover {
-  margin-bottom: 0 !important;
 }
