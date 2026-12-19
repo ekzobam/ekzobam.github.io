@@ -769,6 +769,18 @@ a {
 
 .article-title-cover {
   margin-bottom: 1.5rem;
+  margin-bottom: 0 !important;
+  text-align: center !important;
+  width: 100%;
+}
+.article-title-cover .article-preview-thumb {
+  width: auto !important;
+  max-width: 100% !important;
+  max-height: 420px !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  border-radius: 8px !important;
+  display: inline-block !important;
 }
 
 /* 7. Страница Архива в стиле mqb-blog.com */
