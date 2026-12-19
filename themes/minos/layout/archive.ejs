@@ -3,17 +3,14 @@
         <h1 class="title is-3" style="text-align: center; margin-bottom: 2rem;">Архив</h1>
         <div class="archive-list">
             <% page.posts.each(function(post) { 
-                let thumb = post.thumbnail || '';
-                if (!thumb && post.content) {
-                    const imgMatch = post.content.match(/<img[^>]+src="([^">]+)"/);
-                    if (imgMatch) thumb = imgMatch[1];
-                }
+                const fileName = post.source ? post.source.split('/').pop().replace(/\.[^/.]+$/, '') : '';
+                let thumb = post.cover || post.thumbnail || (fileName ? `/images/${fileName}_title.jpg` : '');
                 const words = post.content ? post.content.replace(/<[^>]*>/g, '').length : 0;
                 const readMin = Math.max(1, Math.round(words / 1000));
             %>
             <a class="archive-card" href="<%= url_for(post.path) %>">
                 <% if (thumb) { %>
-                    <img class="archive-thumb" src="<%= url_for(thumb) %>" alt="">
+                    <img class="archive-thumb" src="<%= url_for(thumb) %>" alt="" onerror="this.style.visibility='hidden'">
                 <% } else { %>
                     <div class="archive-thumb"></div>
                 <% } %>

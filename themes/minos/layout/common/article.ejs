@@ -1,4 +1,19 @@
+<%
+// Определяем имя файла статьи без расширения (например, из _posts/article_edge.md -> article_edge)
+const fileName = post.source ? post.source.split('/').pop().replace(/\.[^/.]+$/, '') : '';
+// Берём cover из шапки поста, если указан, иначе ищем /images/<имя_файла>_title.jpg
+const titleImg = post.cover || post.thumbnail || (fileName ? `/images/${fileName}_title.jpg` : '');
+%>
+
 <article class="article content gallery" itemscope itemprop="blogPost">
+    <% if (index && titleImg) { %>
+    <div class="article-title-cover">
+        <a href="<%- url_for(post.link ? post.link : post.path) %>">
+            <img class="article-preview-thumb" src="<%= url_for(titleImg) %>" alt="<%= post.title %>" onerror="this.parentElement.parentElement.style.display='none'">
+        </a>
+    </div>
+    <% } %>
+
     <h1 class="article-title is-size-3 is-size-4-mobile" itemprop="name">
         <% if (index) { %>
             <a href="<%- url_for(post.link ? post.link : post.path) %>" itemprop="url"><%= post.title %></a>
@@ -26,22 +41,8 @@
     <% } %>
 
     <div class="article-entry is-size-6-mobile" itemprop="articleBody">
-    <% if (index) {
-        let firstImg = post.thumbnail || '';
-        if (!firstImg && post.content) {
-            const match = post.content.match(/<img[^>]+src="([^">]+)"/);
-            if (match) firstImg = match[1];
-        }
-        if (firstImg) { %>
-            <p>
-                <a href="<%- url_for(post.link ? post.link : post.path) %>">
-                    <img class="article-preview-thumb" src="<%= url_for(firstImg) %>" alt="<%= post.title %>">
-                </a>
-            </p>
-        <% }
-    } %>
     <% if (post.excerpt && index){ %>
-        <%- post.excerpt %>
+        <%- post.excerpt.replace(/<img[^>]*>/g, '') %>
     <% } else { %>
         <%- post.content %>
     <% } %>

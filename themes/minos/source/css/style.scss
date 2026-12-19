@@ -742,18 +742,33 @@ a {
 
 /* 6. Все картинки в превью и внутри самой статьи растягиваем на 100% ширины */
 .article-preview-thumb,
-.article .article-entry img,
-.article .article-entry .gallery-item {
+.article .article-entry p:has(> img),
+.article .article-entry .gallery-item  p:has(> a > img) {
   width: 100% !important;
   max-width: 100% !important;
   height: auto !important;
   border-radius: 8px;
+  display: block;
+  text-align: center;
+}
+
+.article .article-entry img {
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  border-radius: 0 !important;
   display: block;
 }
 
 .article-preview-thumb {
   max-height: 420px !important;
   object-fit: cover;
+}
+
+.article-title-cover {
+  margin-bottom: 1.5rem;
 }
 
 /* 7. Страница Архива в стиле mqb-blog.com */
