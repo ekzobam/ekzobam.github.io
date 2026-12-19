@@ -2,11 +2,6 @@ $family-serif: "Ovo", "Georgia", "STZhongsong", "Microsoft YaHei", serif;
 $family-mono: "Source Code Pro", monospace, "Microsoft YaHei";
 $border-color: #dbdbdb;
 
-body, button, input, select, textarea {
-    font-family: $family-serif;
-}
-
-
 a.tag.article-tag {
     font-size: 0.9rem;
     text-decoration: none;
@@ -632,3 +627,63 @@ figure.highlight {
 }
 
 @import "insight";
+
+/* Современный шрифт без засечек и типографика */
+body, button, input, select, textarea {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif !important;
+}
+
+.article .title {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.navbar-brand .navbar-item {
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+/* Тёмная тема (активируется классом dark-theme на body) */
+body.dark-theme {
+  background-color: #16171a;
+  color: #d8dee9;
+
+  .navbar, .footer {
+    background-color: #16171a;
+    border-color: #2e3440;
+  }
+
+  .navbar-item, .navbar-link, .title, .subtitle, h1, h2, h3, h4, strong {
+    color: #eceff4 !important;
+  }
+
+  .navbar-item:hover {
+    background-color: #242933 !important;
+  }
+
+  .article .content, p, li {
+    color: #cbd2df;
+  }
+
+  .article + .article {
+    border-top-color: #2e3440;
+  }
+
+  .tag, .button {
+    background-color: #242933;
+    color: #d8dee9;
+    border-color: #3b4252;
+  }
+
+  pre, code {
+    background-color: #1e222a;
+    color: #e5e9f0;
+  }
+}
+
+/* Стили кнопки переключения темы */
+#theme-toggle {
+  cursor: pointer;
+  font-size: 1.2rem;
+  user-select: none;
+}

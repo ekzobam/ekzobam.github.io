@@ -76,3 +76,7 @@ pagination_dir: page
 # ---------- Тема ----------
 # Чтобы сменить тему: положите её в папку themes/ и укажите её имя здесь.
 theme: minos
+
+auto_excerpt:
+  enable: true
+  length: 250

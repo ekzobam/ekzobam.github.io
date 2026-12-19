@@ -38,6 +38,7 @@
         </div>
         <% } %>
         <div class="navbar-menu navbar-end">
+		<a class="navbar-item" id="theme-toggle" title="Переключить тему">☼</a>
             <% if (has_config('search')) { %>
             <a class="navbar-item search" title="<%= __('nav.search') %>" href="javascript:;">
                 <i class="fas fa-search"></i>
@@ -75,3 +76,17 @@
         </div>
     </div>
 </nav>
+<script>
+(function() {
+  const toggle = document.getElementById('theme-toggle');
+  const body = document.body;
+  if (localStorage.getItem('theme') === 'dark') {
+    body.classList.add('dark-theme');
+  }
+  toggle.addEventListener('click', function(e) {
+    e.preventDefault();
+    body.classList.toggle('dark-theme');
+    localStorage.setItem('theme', body.classList.contains('dark-theme') ? 'dark' : 'light');
+  });
+})();
+</script>
