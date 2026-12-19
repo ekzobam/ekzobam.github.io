@@ -628,85 +628,36 @@ figure.highlight {
 
 @import "insight";
 
-/* Современный шрифт без засечек и типографика */
+/* 1. Общий фон страницы и шрифт без засечек */
 body, button, input, select, textarea {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif !important;
 }
 
-.article .title {
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.navbar-brand .navbar-item {
-  font-weight: 700;
-  font-size: 1.25rem;
-}
-
-/* Тёмная тема (активируется классом dark-theme на body) */
-body.dark-theme {
-  background-color: #16171a;
-  color: #d8dee9;
-
-  .navbar, .footer {
-    background-color: #16171a;
-    border-color: #2e3440;
-  }
-
-  .navbar-item, .navbar-link, .title, .subtitle, h1, h2, h3, h4, strong {
-    color: #eceff4 !important;
-  }
-
-  .navbar-item:hover {
-    background-color: #242933 !important;
-  }
-
-  .article .content, p, li {
-    color: #cbd2df;
-  }
-
-  .article + .article {
-    border-top-color: #2e3440;
-  }
-
-  .tag, .button {
-    background-color: #242933;
-    color: #d8dee9;
-    border-color: #3b4252;
-  }
-
-  pre, code {
-    background-color: #1e222a;
-    color: #e5e9f0;
-  }
-}
-
-/* Стили кнопки переключения темы */
-#theme-toggle {
-  cursor: pointer;
-  font-size: 1.2rem;
-  user-select: none;
-}
-/* 1. Общий фон страницы (светло-серый, чтобы белая карточка статьи выделялась) */
 body {
   background-color: #f4f5f7 !important;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif !important;
-}
-
-/* 2. «Парящая» шапка с фоновым изображением, скруглением и тенью */
-.navbar.is-fixed-top {
-  position: relative !important;
-  width: 100% !important;
-  max-width: 960px;
-  margin: 24px auto 10px auto;
-  border-radius: 12px;
-  background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('/images/banner.jpg') center/cover no-repeat !important;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
-  padding: 12px 24px;
 }
 
 html.has-navbar-fixed-top {
   padding-top: 0 !important;
+}
+
+/* 2. «Парящая» шапка с фоновым фото и выравнивание ширины 960px */
+.navbar.is-fixed-top {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 960px !important;
+  margin: 24px auto 10px auto !important;
+  border-radius: 12px;
+  background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('/images/banner.jpg') center/cover no-repeat !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+  padding: 12px 24px;
+  border-bottom: none !important;
+}
+
+.navbar.is-fixed-top .container,
+.section > .container {
+  width: 100% !important;
+  max-width: 960px !important;
 }
 
 .navbar.is-fixed-top .navbar-item,
@@ -722,34 +673,36 @@ html.has-navbar-fixed-top {
   letter-spacing: -0.02em;
 }
 
-.navbar.is-fixed-top .navbar-item:hover {
-  background-color: rgba(255, 255, 255, 0.12) !important;
+.navbar.is-fixed-top .navbar-item:hover,
+.navbar.is-fixed-top .navbar-item.is-active {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
   border-radius: 6px;
 }
 
-/* 3. Белая карточка статьи с тенью (как на втором скриншоте) */
+/* 3. Белая карточка основного контента */
 .section {
   padding-top: 1.5rem;
 }
 
 .section > .container {
-  max-width: 960px !important;
   background-color: #ffffff;
   border-radius: 8px;
   padding: 48px 56px !important;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
 }
 
 /* 4. Заголовок статьи и дата по центру */
-.article .title {
+.article .article-title {
   text-align: center;
   font-size: 2.1rem;
   font-weight: 600;
+  letter-spacing: -0.02em;
   margin-bottom: 0.75rem !important;
 }
 
-.article .level,
-.article .columns.is-variable {
+.article .article-meta {
   justify-content: center !important;
   text-align: center;
   color: #888888;
@@ -757,22 +710,107 @@ html.has-navbar-fixed-top {
   margin-bottom: 2rem !important;
 }
 
+/* 5. Картинка-превью на главной */
+.article-preview-thumb {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+/* 6. Страница Архива в стиле mqb-blog.com */
+.archive-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.archive-card {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #eaecef;
+  border-radius: 8px;
+  padding: 12px 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  text-decoration: none !important;
+}
+
+.archive-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.07);
+}
+
+.archive-thumb {
+  width: 96px;
+  height: 64px;
+  border-radius: 6px;
+  object-fit: cover;
+  margin-right: 18px;
+  flex-shrink: 0;
+  background: #f0f2f5;
+}
+
+.archive-info {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.archive-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #24292e;
+  margin-bottom: 4px;
+}
+
+.archive-meta {
+  font-size: 0.82rem;
+  color: #888888;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.archive-date {
+  font-size: 0.85rem;
+  color: #999999;
+  margin-left: 16px;
+  white-space: nowrap;
+}
+
 /* Адаптация под мобильные экраны */
 @media screen and (max-width: 768px) {
   .navbar.is-fixed-top {
-    margin: 12px;
+    margin: 12px !important;
     padding: 8px 12px;
   }
   .section > .container {
     padding: 24px 20px !important;
-    margin: 0 12px;
+    margin: 0 12px !important;
+    width: auto !important;
   }
-  .article .title {
+  .article .article-title {
     font-size: 1.5rem;
+  }
+  .archive-card {
+    padding: 10px 12px;
+  }
+  .archive-thumb {
+    width: 72px;
+    height: 52px;
+    margin-right: 12px;
   }
 }
 
-/* Тёмная тема (переключается кнопкой ☼) */
+/* 7. Тёмная тема */
+#theme-toggle {
+  cursor: pointer;
+  font-size: 1.2rem;
+  user-select: none;
+}
+
 body.dark-theme {
   background-color: #121316 !important;
   color: #d8dee9;
@@ -782,12 +820,22 @@ body.dark-theme {
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
   }
 
+  .archive-card {
+    background: #22252b;
+    border-color: #32363f;
+  }
+
+  .archive-title,
   .title, .subtitle, h1, h2, h3, h4, strong {
     color: #eceff4 !important;
   }
 
   .article .content, p, li {
     color: #cbd2df;
+  }
+
+  .article + .article {
+    border-top-color: #2e3440;
   }
 
   .tag, .button {
@@ -800,10 +848,4 @@ body.dark-theme {
     background-color: #14161a;
     color: #e5e9f0;
   }
-}
-
-#theme-toggle {
-  cursor: pointer;
-  font-size: 1.2rem;
-  user-select: none;
 }

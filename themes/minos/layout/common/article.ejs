@@ -1,17 +1,5 @@
 <article class="article content gallery" itemscope itemprop="blogPost">
     <h1 class="article-title is-size-3 is-size-4-mobile" itemprop="name">
-        <% if (index) {
-            let firstImg = post.thumbnail || '';
-            if (!firstImg && post.content) {
-                const match = post.content.match(/<img[^>]+src="([^">]+)"/);
-                if (match) firstImg = match[1];
-            }
-            if (firstImg) { %>
-                <a href="<%= url_for(post.path) %>">
-                    <img class="article-preview-thumb" src="<%= url_for(firstImg) %>" alt="<%= post.title %>">
-                </a>
-            <% }
-        } %>
 		<% if (index) { %>
             <a href="<%- url_for(post.link ? post.link : post.path) %>" itemprop="url"><%= post.title %></a>
         <% } else { %>
@@ -51,7 +39,21 @@
         <% } %>
     </div>
     <div class="article-entry is-size-6-mobile" itemprop="articleBody">
-    <% if (post.excerpt && index){ %>
+    <% if (index) {
+        let firstImg = post.thumbnail || '';
+        if (!firstImg && post.content) {
+            const match = post.content.match(/<img[^>]+src="([^">]+)"/);
+            if (match) firstImg = match[1];
+        }
+        if (firstImg) { %>
+            <p>
+                <a href="<%- url_for(post.link ? post.link : post.path) %>">
+                    <img class="article-preview-thumb" src="<%= url_for(firstImg) %>" alt="<%= post.title %>">
+                </a>
+            </p>
+        <% }
+    } %>
+	<% if (post.excerpt && index){ %>
         <%- post.excerpt %>
         <p class="article-more-link">
             <a href="<%- url_for(post.path) %>#more"><%= __('article.read_more') %></a>
