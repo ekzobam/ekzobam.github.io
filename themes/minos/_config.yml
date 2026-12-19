@@ -24,8 +24,8 @@ article:
 
 # Navigation bar menu links.
 menu:
-  Archives: /archives
-  About: /about
+  Архив: /archives
+  О сайте: /about
 
 # Отключаем лишние иконки в шапке и подключаем поиск
 search:
@@ -35,9 +35,9 @@ search:
 toc: false
 
 # Share plugin settings.
-share:
-  type: sharethis
-  install_url:
+#share:
+#  type: sharethis
+#  install_url:
 
 # Comment plugin settings.
 comment:
@@ -58,13 +58,12 @@ plugins:
 # is set to the class name of a FontAwesome 5 icon. The `footer_links` below also gives an
 # example of setting plain text links.
 navbar_links:
-  GitHub:
-    icon: fab fa-github
-    url: https://github.com/ppoffice/hexo-theme-minos
   Telegram:
     icon: fa fa-telegram
     url: https://t.me/volkswagen_rus_official
 
 # Links at the bottom of the page.
 footer_links:
-  GitHub: https://github.com/ppoffice/hexo-theme-minos
+  Telegram:
+    icon: fa fa-telegram
+    url: https://t.me/volkswagen_rus_official

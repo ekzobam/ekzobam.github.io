@@ -65,7 +65,7 @@ category_map:
 tag_map:
 
 # ---------- Дата ----------
-date_format: DD.MM.YYYY
+date_format: YYYY.MM.DD
 time_format: HH:mm:ss
 updated_option: mtime
 

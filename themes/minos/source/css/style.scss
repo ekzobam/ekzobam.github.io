@@ -687,3 +687,122 @@ body.dark-theme {
   font-size: 1.2rem;
   user-select: none;
 }
+/* 1. Общий фон страницы (светло-серый, чтобы белая карточка статьи выделялась) */
+body {
+  background-color: #f4f5f7 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif !important;
+}
+
+/* 2. «Парящая» шапка с фоновым изображением, скруглением и тенью */
+.navbar.is-fixed-top {
+  position: relative !important;
+  max-width: 960px;
+  margin: 24px auto 10px auto;
+  border-radius: 12px;
+  background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('/images/banner.jpg') center/cover no-repeat !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+  padding: 12px 24px;
+}
+
+html.has-navbar-fixed-top {
+  padding-top: 0 !important;
+}
+
+.navbar.is-fixed-top .navbar-item,
+.navbar.is-fixed-top .navbar-link,
+.navbar.is-fixed-top #theme-toggle {
+  color: #ffffff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.navbar.is-fixed-top .navbar-brand .navbar-item {
+  font-size: 1.85rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.navbar.is-fixed-top .navbar-item:hover {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  border-radius: 6px;
+}
+
+/* 3. Белая карточка статьи с тенью (как на втором скриншоте) */
+.section {
+  padding-top: 1.5rem;
+}
+
+.section > .container {
+  max-width: 960px !important;
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 48px 56px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* 4. Заголовок статьи и дата по центру */
+.article .title {
+  text-align: center;
+  font-size: 2.1rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem !important;
+}
+
+.article .level,
+.article .columns.is-variable {
+  justify-content: center !important;
+  text-align: center;
+  color: #888888;
+  font-size: 0.9rem;
+  margin-bottom: 2rem !important;
+}
+
+/* Адаптация под мобильные экраны */
+@media screen and (max-width: 768px) {
+  .navbar.is-fixed-top {
+    margin: 12px;
+    padding: 8px 12px;
+  }
+  .section > .container {
+    padding: 24px 20px !important;
+    margin: 0 12px;
+  }
+  .article .title {
+    font-size: 1.5rem;
+  }
+}
+
+/* Тёмная тема (переключается кнопкой ☼) */
+body.dark-theme {
+  background-color: #121316 !important;
+  color: #d8dee9;
+
+  .section > .container {
+    background-color: #1b1d22;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  .title, .subtitle, h1, h2, h3, h4, strong {
+    color: #eceff4 !important;
+  }
+
+  .article .content, p, li {
+    color: #cbd2df;
+  }
+
+  .tag, .button {
+    background-color: #252830;
+    color: #d8dee9;
+    border-color: #3b4252;
+  }
+
+  pre, code {
+    background-color: #14161a;
+    color: #e5e9f0;
+  }
+}
+
+#theme-toggle {
+  cursor: pointer;
+  font-size: 1.2rem;
+  user-select: none;
+}
