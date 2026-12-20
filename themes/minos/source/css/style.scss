@@ -927,4 +927,52 @@ body.dark-theme {
     background-color: #14161a;
     color: #e5e9f0;
   }
+  blockquote,
+  .content blockquote {
+    background-color: #242730 !important;
+    border-left: 4px solid #4c566a !important;
+    color: #cbd2df !important;
+  }
+  .searchbox-container,
+  .searchbox-result-wrapper,
+  .ins-section-wrapper,
+  .ins-section-container {
+    background-color: #1b1d22 !important;
+    color: #d8dee9 !important;
+  }
+
+  .searchbox-input-wrapper .searchbox-input,
+  .ins-input-wrapper .ins-search-input {
+    background-color: #242730 !important;
+    color: #eceff4 !important;
+    border-bottom: 1px solid #32363f !important;
+  }
+
+  .searchbox-input::placeholder {
+    color: #7b8496 !important;
+  }
+
+  .ins-section-header {
+    background-color: #20232a !important;
+    color: #8f9bb3 !important;
+    border-bottom: 1px solid #2e3440 !important;
+  }
+
+  .ins-search-item {
+    border-bottom: 1px solid #262932 !important;
+  }
+
+  .ins-search-item header,
+  .ins-search-item .ins-slug {
+    color: #eceff4 !important;
+  }
+
+  .ins-search-item .ins-search-preview {
+    color: #9aa5b8 !important;
+  }
+
+  .ins-search-item:hover,
+  .ins-search-item.active {
+    background-color: #2a3140 !important;
+  }
 }
