@@ -923,10 +923,43 @@ body.dark-theme {
     border-color: #3b4252;
   }
 
-  pre, code {
-    background-color: #14161a;
-    color: #e5e9f0;
+  figure.highlight,
+  figure.highlight table,
+  figure.highlight tr,
+  figure.highlight td,
+  figure.highlight pre,
+  figure.highlight code {
+    background-color: #14161a !important;
+    color: #e5e9f0 !important;
+    border-color: #2e3440 !important;
   }
+
+  figure.highlight {
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  figure.highlight .gutter,
+  figure.highlight .gutter pre {
+    background-color: #1a1d24 !important;
+    color: #6c778c !important;
+    border-right: 1px solid #2e3440 !important;
+  }
+
+  figure.highlight figcaption {
+    background-color: #1e222b !important;
+    color: #9aa5b8 !important;
+  }
+
+  /* Одиночный инлайн-код внутри текста */
+  p code,
+  li code {
+    background-color: #242730 !important;
+    color: #e5e9f0 !important;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
   blockquote,
   .content blockquote {
     background-color: #242730 !important;
