@@ -60,10 +60,10 @@ plugins:
 navbar_links:
   Telegram:
     icon: fa fa-paper-plane
-    url: https://t.me/volkswagen_rus_official
+    url: https://t.me/vw_taos_club
 
 # Links at the bottom of the page.
 footer_links:
   Telegram:
-    icon: fa fa-telegram
+    icon: fa fa-paper-plane
     url: https://t.me/volkswagen_rus_official
