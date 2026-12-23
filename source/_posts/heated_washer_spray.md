@@ -33,7 +33,10 @@ tags:
 ### Кодирование
 Для активации обогреваемых форсунок стеклоомывателя необходимо произвести маленькую кодировку:
 ```bash
-Блок 09 - Electronic central electric -> 007 - Adaptation -> Window heater - [LO]_Waschduesenheizung - > installed
+Блок 09 - Electronic central electric -> 
+    007 - Adaptation -> 
+        Window heater - [LO]_Waschduesenheizung - > 
+		    installed
 ```
 
 ### Итог
